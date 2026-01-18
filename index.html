@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>张星(奶瓶) | 选角导演 & 经纪人</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-black': '#0f0f0f',
+                        'brand-dark': '#1a1a1a',
+                        'brand-gold': '#d4af37',
+                        'brand-gold-light': '#f3e5ab',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'scroll': 'scroll 20s linear infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+            /* Hide Default Cursor globally to use Virtual Cursor */
+            cursor: none !important;
+        }
+
+        /* Ensure all interactive elements also hide the default cursor */
+        a, button, input, .cursor-pointer {
+            cursor: none !important;
+        }
+        
+        /* 胶片颗粒背景感 */
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998; /* Lower than virtual cursor */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+
+        /* 鼠标光晕 (Background Glow) */
+        .cursor-glow {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            transition: left 0.05s linear, top 0.05s linear;
+        }
+
+        /* 3D 卡片悬停效果 */
+        .hover-card-3d {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card-3d:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* 胶片装饰边框 - 垂直时间轴 */
+        .film-strip-spine {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            background-color: #000;
+            transform: translateX(-50%);
+            background-image: linear-gradient(to bottom, transparent 50%, #333 50%);
+            background-size: 100% 20px;
+            z-index: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .film-strip-spine {
+                left: 20px;
+            }
+        }
+
+        /* Virtual Mouse Styles */
+        #virtual-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10000; /* Highest z-index */
+            mix-blend-mode: difference; /* Ensures visibility on dark/light backgrounds */
+            transition: transform 0.1s ease-out; /* Smooth follow */
+        }
+        
+        /* Cursor Inner Shapes */
+        .cursor-arrow {
+            width: 0; 
+            height: 0; 
+            border-left: 12px solid #d4af37;
+            border-right: 6px solid transparent;
+            border-bottom: 12px solid transparent;
+            filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.5));
+            transform: rotate(-15deg);
+        }
+
+        /* Pointer State (Hand) */
+        .cursor-pointer-state .cursor-arrow {
+            display: none;
+        }
+        .cursor-pointer-state::after {
+            content: '\f25a'; /* FontAwesome Hand Pointer */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 20px;
+            color: #d4af37;
+            text-shadow: 1px 1px 2px black;
+            display: block;
+            transform: translate(-4px, -2px);
+        }
+
+        /* Click Ripple Effect */
+        .click-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.6);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800 antialiased selection:bg-brand-gold selection:text-white">
+
+    <!-- Loading Overlay -->
+    <div id="loader" class="fixed inset-0 bg-brand-black z-[100] flex items-center justify-center transition-opacity duration-700">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-brand-gold border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <div class="text-white font-bold text-xl tracking-[0.3em] animate-pulse">ACTION</div>
+        </div>
+    </div>
+
+    <!-- Virtual Cursor Element -->
+    <div id="virtual-cursor">
+        <div class="cursor-arrow"></div>
+    </div>
+
+    <!-- Mouse Glow Follower (Background) -->
+    <div id="cursor-glow" class="cursor-glow hidden md:block"></div>
+
+    <!-- Film Grain Overlay -->
+    <div class="film-grain"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer group">
+                    <div class="w-10 h-10 bg-brand-black rounded-lg flex items-center justify-center text-brand-gold font-bold text-xl transform group-hover:rotate-12 transition-transform duration-300 shadow-lg">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-wide group-hover:text-brand-gold transition-colors">张星 <span class="text-gray-400 font-normal text-sm">| 奶瓶🍼</span></span>
+                </div>
+                <div class="hidden md:flex space-x-1">
+                    <a href="#about" class="text-gray-600 hover:text-brand-black hover:bg-gray-100 px-4 py-2 rounded-full text-sm font-medium transition duration-300">关于我</a>
+                    <a href="#experience" class="text-gray-600 hover:text-brand-black hover:bg-gray-100 px-4 py-2 rounded-full text-sm font-medium transition duration-300">职业生涯</a>
+                    <a href="#services" class="text-gray-600 hover:text-brand-black hover:bg-gray-100 px-4 py-2 rounded-full text-sm font-medium transition duration-300">核心优势</a>
+                    <a href="#contact" class="ml-4 bg-brand-black text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-brand-gold hover:text-brand-black transition-all duration-300 shadow-lg hover:shadow-brand-gold/30 transform hover:-translate-y-0.5">联系合作</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-brand-black text-white min-h-screen flex items-center pt-16 overflow-hidden">
+        <!-- Animated Background Shapes -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-30">
+            <div class="absolute top-[10%] right-[10%] w-[30rem] h-[30rem] bg-brand-gold rounded-full mix-blend-overlay filter blur-[80px] animate-blob"></div>
+            <div class="absolute bottom-[10%] left-[10%] w-[30rem] h-[30rem] bg-purple-900 rounded-full mix-blend-overlay filter blur-[80px] animate-blob animation-delay-2000"></div>
+            <div class="absolute bottom-[40%] right-[40%] w-[20rem] h-[20rem] bg-blue-900 rounded-full mix-blend-overlay filter blur-[80px] animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        <span class="text-brand-gold text-xs font-bold tracking-widest uppercase">REC | Casting Director</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-black leading-tight tracking-tight">
+                        是<span class="relative inline-block">
+                            张星
+                            <svg class="absolute w-full h-3 -bottom-1 left-0 text-brand-gold opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" />
+                            </svg>
+                        </span>
+                        <br>亦是<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-200">奶瓶</span>
+                    </h1>
+                    
+                    <div class="h-px w-20 bg-brand-gold"></div>
+
+                    <p class="text-xl text-gray-300 font-light leading-relaxed max-w-lg">
+                        <span class="text-white font-medium">选角导演 / 经纪人 / 制作人</span><br>
+                        连接 <span class="text-brand-gold border-b border-brand-gold/30 pb-0.5">20,000+</span> 演艺人才<br>
+                        理性与感性的完美融合体
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#experience" class="group relative px-8 py-4 bg-brand-gold text-brand-black font-bold rounded-lg overflow-hidden transition-all hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                            <div class="absolute inset-0 w-full h-full bg-white/30 transform -skew-x-12 -translate-x-full group-hover:animate-[shine_0.75s_infinite] group-hover:translate-x-full transition-all duration-1000"></div>
+                            <span class="relative flex items-center gap-2">
+                                <i class="fas fa-play text-xs"></i> 查看作品履历
+                            </span>
+                        </a>
+                        <a href="#services" class="px-8 py-4 border border-white/20 text-white rounded-lg font-medium hover:bg-white/10 transition backdrop-blur-sm flex items-center gap-2">
+                            <i class="fas fa-cube"></i> 资源库概览
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visual Element -->
+                <div class="relative flex justify-center" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                    <!-- Rotating Text Circle -->
+                    <div class="absolute w-full h-full flex items-center justify-center animate-[spin_20s_linear_infinite] opacity-20">
+                         <svg viewBox="0 0 100 100" width="400" height="400">
+                            <defs>
+                                <path id="circle" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                            </defs>
+                            <text font-size="5.5" fill="white" font-weight="bold" letter-spacing="2">
+                                <textPath xlink:href="#circle">CASTING DIRECTOR • ARTIST AGENT • PRODUCER • </textPath>
+                            </text>
+                        </svg>
+                    </div>
+
+                    <!-- Portrait Container -->
+                    <!-- Modified: Removed onclick upload for the final version to prevent accidental clicks, or kept it as a hidden feature -->
+                    <div class="relative w-72 h-80 md:w-80 md:h-96 bg-gray-800 rounded-2xl overflow-hidden transform rotate-3 hover:rotate-0 transition-transform duration-500 shadow-2xl border border-white/10 group">
+                        
+                        <!-- Placeholder Image / Dynamic Image Area -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-60 pointer-events-none"></div>
+                        
+                        <!-- 
+                            Modified: 
+                            Updated image filename to 'profile.jpg'.
+                            Please ensure your image file is named exactly 'profile.jpg'.
+                        -->
+                        <div id="profile-image" class="w-full h-full bg-gray-700 flex items-center justify-center text-gray-500 group-hover:scale-110 transition-transform duration-700 bg-cover bg-top"
+                             style="background-image: url('profile.jpg');">
+                        </div>
+                        
+                        <!-- Floating Badges -->
+                        <div class="absolute bottom-6 left-6 z-20 pointer-events-none">
+                            <p class="text-brand-gold font-bold text-lg">张星</p>
+                            <p class="text-gray-300 text-xs tracking-wider">FOUNDER</p>
+                        </div>
+                        <div class="absolute top-4 right-4 z-20 bg-white/10 backdrop-blur-md border border-white/20 p-2 rounded text-center transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none">
+                            <i class="fas fa-video text-brand-gold mb-1"></i>
+                            <p class="text-white text-[10px]">1000+ Projects</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Down Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce cursor-pointer" onclick="document.querySelector('#about').scrollIntoView()">
+                <span class="text-xs tracking-widest uppercase">Scroll</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-slate-50 skew-x-12 transform translate-x-20 -z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="text-brand-gold font-bold tracking-widest uppercase text-sm">About Me</span>
+                <h2 class="text-4xl font-black text-brand-black mt-2">关于 奶瓶🍼</h2>
+                <div class="w-20 h-1.5 bg-brand-gold mx-auto mt-4 rounded-full"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto text-lg">
+                    丁丑年十月廿八 · 属牛 · 射手座<br>
+                    <span class="bg-brand-gold/20 px-1">稳重踏实</span> 与 <span class="bg-purple-100 px-1">乐观自由</span> 的实干派
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
+                <!-- Business Background -->
+                <div class="group hover-card-3d bg-white p-8 rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50" data-aos="fade-right" data-aos-delay="100">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 text-2xl group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-black">家族商业熏陶</h3>
+                            <p class="text-xs text-gray-400 font-mono mt-1">BUSINESS & STRATEGY</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex p-3 bg-slate-50 rounded-lg hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-800 text-sm">务实落地</strong>
+                                <span class="text-xs text-gray-500">拒绝空谈，细节至上的精益思维</span>
+                            </div>
+                        </div>
+                        <div class="flex p-3 bg-slate-50 rounded-lg hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-800 text-sm">全局视角</strong>
+                                <span class="text-xs text-gray-500">具备供应链思维与商业大局观</span>
+                            </div>
+                        </div>
+                        <div class="flex p-3 bg-slate-50 rounded-lg hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-check-circle text-blue-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-800 text-sm">责任担当</strong>
+                                <span class="text-xs text-gray-500">重视长期口碑与企业存续</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Art Background -->
+                <div class="group hover-card-3d bg-white p-8 rounded-3xl border border-gray-100 shadow-xl shadow-gray-200/50" data-aos="fade-left" data-aos-delay="200">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 text-2xl group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-black">艺术修养沉淀</h3>
+                            <p class="text-xs text-gray-400 font-mono mt-1">ART & AESTHETICS</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex p-3 bg-slate-50 rounded-lg hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-800 text-sm">敏锐洞察</strong>
+                                <span class="text-xs text-gray-500">对形体、表现力极高的捕捉力</span>
+                            </div>
+                        </div>
+                        <div class="flex p-3 bg-slate-50 rounded-lg hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-800 text-sm">抗压执行</strong>
+                                <span class="text-xs text-gray-500">习惯高压环境，保持高效输出</span>
+                            </div>
+                        </div>
+                        <div class="flex p-3 bg-slate-50 rounded-lg hover:bg-purple-50 transition-colors">
+                            <i class="fas fa-check-circle text-purple-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong class="block text-gray-800 text-sm">专业审美</strong>
+                                <span class="text-xs text-gray-500">选角精准贴合创作与剧本需求</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Name Story -->
+            <div class="mt-16 bg-brand-black text-white p-10 rounded-3xl relative overflow-hidden group" data-aos="zoom-in" data-aos-offset="200">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold rounded-full filter blur-[100px] opacity-20 group-hover:opacity-30 transition-opacity"></div>
+                <div class="relative z-10 flex flex-col md:flex-row gap-8 items-center">
+                    <div class="flex-shrink-0 text-center md:text-left">
+                        <div class="inline-block border-2 border-brand-gold rounded-full p-1 mb-2">
+                             <img src="https://api.iconify.design/noto:baby-bottle.svg" alt="奶瓶" class="w-16 h-16 rounded-full bg-white p-2">
+                        </div>
+                        <h3 class="text-2xl font-bold text-brand-gold">Why 奶瓶?</h3>
+                    </div>
+                    <div class="border-l-0 md:border-l border-gray-700 md:pl-8">
+                        <i class="fas fa-quote-left text-brand-gold/50 text-2xl mb-2 block"></i>
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            这是入行初演员赠予的昵称。反差感强、记忆点满分，更重要的是突出了<strong class="text-white border-b-2 border-brand-gold">“亲和力”</strong>。它弱化了商务沟通的距离感，让我在与艺人沟通时更容易建立信任。如今，“奶瓶”已成为我职业生涯中代表真诚与专业的独特标签。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="experience" class="py-24 bg-gray-50 relative overflow-hidden">
+        <!-- Visual Background for Timeline -->
+        <!-- Modified: Changed top-0 to top-64 to avoid overlapping with the title -->
+        <div class="absolute left-1/2 top-64 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-gray-300 to-transparent transform -translate-x-1/2 md:block hidden"></div>
+        <div class="absolute left-[20px] top-64 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-gray-300 to-transparent md:hidden block"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-24" data-aos="fade-up">
+                <span class="text-brand-gold font-bold tracking-widest uppercase text-sm">Professional Journey</span>
+                <h2 class="text-4xl font-black text-brand-black mt-2">职业生涯履历</h2>
+                <p class="text-gray-500 mt-4">八年深耕，每一步都算数</p>
+            </div>
+
+            <!-- Timeline Entries -->
+            <!-- Modified: Moved film-strip-spine inside this container so it starts with the content, not the section title -->
+            <div class="relative space-y-16">
+                
+                <!-- Film Strip Spine (Visual Only) -->
+                <div class="film-strip-spine"></div>
+
+                <!-- 2018.01 - Movie -->
+                <div class="relative md:flex items-center justify-between group" data-aos="fade-right">
+                    <div class="md:w-[45%] md:text-right md:pr-12 pl-12 md:pl-0 mb-8 md:mb-0">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-brand-black hover:-translate-y-1 transition-transform duration-300">
+                            <div class="flex justify-end mb-2">
+                                <span class="bg-gray-100 text-xs font-bold px-2 py-1 rounded text-gray-500">MOVIE</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-900">第一部影视项目</h4>
+                            <p class="text-brand-gold font-bold text-lg">
+                                <a href="https://movie.douban.com/subject/35150282/" target="_blank" class="hover:text-brand-black hover:underline transition-colors cursor-pointer" title="点击查看豆瓣页面">
+                                    电影《深空法则》 <i class="fas fa-external-link-alt text-xs ml-1"></i>
+                                </a>
+                            </p>
+                            <p class="text-gray-500 text-sm mt-2">科幻题材选角首秀，确立“严谨选角”基调。</p>
+                        </div>
+                    </div>
+                    <!-- Node -->
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 bg-brand-black rounded-full flex items-center justify-center border-4 border-white shadow-xl z-10 group-hover:scale-110 transition-transform">
+                        <span class="text-white text-[10px] font-bold">2018</span>
+                    </div>
+                    <div class="md:w-[45%] pl-12 md:pl-12 text-gray-400 text-sm md:block hidden">
+                        <span class="text-xs tracking-widest uppercase">Start</span>
+                    </div>
+                </div>
+
+                <!-- 2018.03 - Dual Entry -->
+                <div class="relative md:flex items-center justify-between group" data-aos="fade-left">
+                    <div class="md:w-[45%] md:text-right md:pr-12 pl-12 md:pl-0 hidden md:block">
+                         <span class="text-xs tracking-widest uppercase text-gray-400">Expansion</span>
+                    </div>
+                    <!-- Node -->
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 bg-brand-gold rounded-full flex items-center justify-center border-4 border-white shadow-xl z-10 group-hover:scale-110 transition-transform">
+                         <i class="fas fa-bolt text-white text-xs"></i>
+                    </div>
+                    <div class="md:w-[45%] pl-12 md:pl-12 mb-8 md:mb-0">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-brand-gold hover:-translate-y-1 transition-transform duration-300">
+                            <span class="text-gray-400 font-mono text-xs mb-2 block">2018.03</span>
+                            <h4 class="text-xl font-bold text-gray-900 mb-4">广告与戏剧双启航</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded group/link">
+                                    <span class="font-bold text-sm">TVC: 抖音《记录美好生活》</span>
+                                    <a href="https://www.xinpianchang.com/a10217466?searchKw=%E6%8A%96%E9%9F%B3%E8%AE%B0%E5%BD%95%E7%BE%8E%E5%A5%BD%E7%94%9F%E6%B4%BB&from=search_post" target="_blank" title="点击观看作品">
+                                        <i class="fab fa-tiktok text-black group-hover/link:text-brand-gold group-hover/link:scale-125 transition-all cursor-pointer text-lg"></i>
+                                    </a>
+                                </div>
+                                <div class="flex items-center justify-between p-2 bg-gray-50 rounded group/link-drama">
+                                    <span class="font-bold text-sm">戏剧: 《外滩寻梦》</span>
+                                    <a href="https://sh100.online.sh.cn/content/2023-08/14/content_10106641_3.htm" target="_blank" title="点击了解更多">
+                                        <i class="fas fa-theater-masks text-purple-600 group-hover/link-drama:text-brand-gold group-hover/link-drama:scale-125 transition-all cursor-pointer text-lg"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2018.08 - PUMA MV (New) -->
+                <div class="relative md:flex items-center justify-between group" data-aos="fade-right">
+                    <div class="md:w-[45%] md:text-right md:pr-12 pl-12 md:pl-0 mb-8 md:mb-0">
+                         <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-pink-500 hover:-translate-y-1 transition-transform duration-300">
+                             <div class="flex justify-between md:justify-end items-center mb-2 gap-2">
+                                <span class="font-mono text-xs text-gray-400">2018.08</span>
+                                <span class="bg-pink-100 text-xs font-bold px-2 py-1 rounded text-pink-500">MV / DANCE</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-900">首支音乐舞蹈MV</h4>
+                            <p class="text-gray-800 font-bold mt-1">王以太 x 刘柏辛 
+                                <a href="https://www.youtube.com/watch?v=e2N9u0eJY7c" target="_blank" class="text-brand-gold hover:text-pink-600 hover:underline transition-colors cursor-pointer" title="点击观看MV">
+                                    PUMA Suede 50周年 <i class="fas fa-play-circle text-xs ml-1"></i>
+                                </a>
+                            </p>
+                            <p class="text-gray-500 text-sm mt-2">结合8年舞蹈背景，精准把控肢体语言与镜头张力。</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center border-4 border-white shadow-xl z-10">
+                        <i class="fas fa-music text-white text-xs"></i>
+                    </div>
+                    <div class="md:w-[45%] hidden md:block"></div>
+                </div>
+
+                <!-- 2018.10 - Benz (Enhanced) -->
+                <div class="relative md:flex items-center justify-between group" data-aos="fade-left">
+                    <div class="md:w-[45%] hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center border-4 border-white shadow-xl z-10">
+                        <i class="fas fa-car text-white text-xs"></i>
+                    </div>
+                    <div class="md:w-[45%] pl-12 md:pl-12 mb-8 md:mb-0">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-gray-800 hover:-translate-y-1 transition-transform duration-300">
+                            <span class="text-gray-400 font-mono text-xs mb-2 block">2018.10</span>
+                            <h4 class="text-xl font-bold text-gray-900">大规模群像调度</h4>
+                            <p class="text-brand-gold font-bold text-lg">
+                                <a href="https://auto.sina.com.cn/yx/yd/aljd/2020-02-20/detail-iimxyqvz4234046.shtml" target="_blank" class="hover:text-gray-900 hover:underline transition-colors cursor-pointer" title="点击查看相关报道">
+                                    梅赛德斯-奔驰 剧情广告 <i class="fas fa-external-link-alt text-xs ml-1"></i>
+                                </a>
+                            </p>
+                            <div class="flex gap-2 mt-3">
+                                <span class="px-2 py-1 bg-gray-100 rounded text-xs font-bold">32位演员</span>
+                                <span class="px-2 py-1 bg-gray-100 rounded text-xs text-gray-500">舞蹈/瑜伽/演技</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2018.11 - Nature Hall (New) -->
+                <div class="relative md:flex items-center justify-between group" data-aos="fade-right">
+                     <div class="md:w-[45%] md:text-right md:pr-12 pl-12 md:pl-0 mb-8 md:mb-0">
+                         <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500 hover:-translate-y-1 transition-transform duration-300">
+                             <div class="flex justify-between md:justify-end items-center mb-2 gap-2">
+                                <span class="font-mono text-xs text-gray-400">2018.11</span>
+                                <span class="bg-green-100 text-xs font-bold px-2 py-1 rounded text-green-600">SCOUTING</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-gray-900">慧眼识珠 · 挖掘新人</h4>
+                            <p class="text-gray-800 font-bold mt-1">自然堂平面广告</p>
+                            <p class="text-gray-500 text-sm mt-2">发掘当时上戏在读的 
+                                <a href="https://baike.baidu.com/item/%E8%8C%83%E8%AF%97%E7%84%B6/50451018" target="_blank" class="text-brand-black font-bold bg-brand-gold/20 px-1 hover:bg-brand-gold hover:underline transition-colors cursor-pointer" title="查看百度百科">范诗然</a> 
+                                等新人首次荧屏出镜，现已成长为潜力小花。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center border-4 border-white shadow-xl z-10">
+                        <i class="fas fa-leaf text-white text-xs"></i>
+                    </div>
+                    <div class="md:w-[45%] hidden md:block"></div>
+                </div>
+
+                <!-- 2019.09 & 2022.01 Combined Block -->
+                <div class="relative md:flex items-center justify-between group" data-aos="fade-left">
+                     <div class="md:w-[45%] hidden md:block"></div>
+                     <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center border-4 border-white shadow-xl z-10">
+                        <i class="fas fa-fire text-white text-xs"></i>
+                    </div>
+                    <div class="md:w-[45%] pl-12 md:pl-12 mb-8 md:mb-0">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-indigo-500 hover:-translate-y-1 transition-transform duration-300">
+                             <div class="mb-4 border-b border-gray-100 pb-3">
+                                <span class="text-indigo-500 font-bold text-xs block mb-1">2019.09 · 病毒式传播</span>
+                                <p class="font-bold text-sm">
+                                    <a href="https://www.xinpianchang.com/a10571478?searchKw=%E5%A4%A9%E7%8C%AB%E5%8F%8C11&from=search_post" target="_blank" class="hover:text-indigo-600 hover:underline transition-colors cursor-pointer" title="点击观看作品">
+                                        天猫双11《你的愿望准备好了吗》 <i class="fas fa-play-circle text-xs ml-1"></i>
+                                    </a>
+                                </p>
+                             </div>
+                             <div>
+                                <span class="text-indigo-500 font-bold text-xs block mb-1">2022.01 · 顶奢体验</span>
+                                <p class="font-bold text-sm">
+                                    <a href="https://www.dior.com/en_sg/fashion" target="_blank" class="hover:text-indigo-600 hover:underline transition-colors cursor-pointer" title="点击访问官网">
+                                        中国首家 DIOR SPA 品牌大片 <i class="fas fa-external-link-alt text-xs ml-1"></i>
+                                    </a>
+                                </p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2022.12 - Creator (Enhanced) -->
+                <div class="relative md:flex items-center justify-between group" data-aos="fade-right">
+                    <div class="md:w-[45%] md:text-right md:pr-12 pl-12 md:pl-0 mb-8 md:mb-0">
+                         <div class="bg-gradient-to-r from-gray-900 to-gray-800 text-white p-6 rounded-xl shadow-xl hover:-translate-y-1 transition-transform duration-300">
+                            <div class="flex justify-between md:justify-end items-center mb-2 gap-2">
+                                <span class="font-mono text-xs text-gray-400">2022.12</span>
+                                <i class="fab fa-tiktok text-white"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-2">内容创作爆款</h4>
+                            <div class="flex items-baseline justify-end gap-1 mb-2">
+                                <!-- Modified: Changed data-target back to 400 -->
+                                <span class="text-3xl font-black text-brand-gold counter" data-target="400">0</span>
+                                <span class="text-sm">万+ 单条播放</span>
+                            </div>
+                            <p class="text-gray-400 text-sm">多家头部MCN递出橄榄枝。验证了对网感的敏锐度后，毅然选择回归幕后，服务选角。</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 bg-black rounded-full flex items-center justify-center border-4 border-white shadow-xl z-10">
+                        <i class="fas fa-play text-white text-xs"></i>
+                    </div>
+                    <div class="md:w-[45%] hidden md:block"></div>
+                </div>
+
+                <!-- 2023.07 - Highlight (Unchanged structure, enhanced style) -->
+                <div class="relative md:flex items-center justify-between group" data-aos="zoom-in-up">
+                    <div class="md:w-[45%] hidden md:block"></div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-12 h-12 bg-brand-gold rounded-full flex items-center justify-center border-4 border-white shadow-xl z-20 animate-pulse">
+                        <i class="fas fa-star text-brand-black text-sm"></i>
+                    </div>
+                    <div class="md:w-[45%] pl-12 md:pl-12 mb-8 md:mb-0">
+                        <div class="bg-white p-8 rounded-2xl shadow-2xl border-2 border-brand-gold relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-brand-gold text-brand-black text-xs font-bold px-3 py-1 rounded-bl-lg">2023.07</div>
+                            <h4 class="text-2xl font-black text-brand-black mb-1">刘德华
+                                <a href="https://www.youtube.com/watch?v=CbLe72uMXUc" target="_blank" class="hover:text-brand-gold transition-colors cursor-pointer" title="点击观看MV">《登场》</a>
+                            </h4>
+                            <p class="text-gray-500 text-sm mb-4">亚运助威曲MV</p>
+                            
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                <p class="text-sm text-gray-800 leading-relaxed mb-2">
+                                    <strong class="text-brand-gold">资源整合神来之笔：</strong><br>
+                                    成功说服张艺谋工作室，以广告预算邀请 
+                                    <a href="https://baike.baidu.com/item/%E5%88%98%E5%A5%95%E9%93%81/56650141" target="_blank" class="font-bold underline decoration-brand-gold hover:text-brand-gold transition-colors cursor-pointer" title="查看百度百科">刘奕铁</a> 
+                                    参演。
+                                </p>
+                                <span class="text-[10px] text-gray-400 uppercase tracking-wide">Historical Milestone</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2023.08 & Future - Tech & Management -->
+                <div class="relative md:flex items-center justify-between group" data-aos="fade-up">
+                    <div class="md:w-[45%] md:text-right md:pr-12 pl-12 md:pl-0 mb-8 md:mb-0">
+                         <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-600 hover:-translate-y-1 transition-transform duration-300">
+                             <div class="flex justify-between md:justify-end items-center mb-4 gap-2">
+                                <span class="bg-blue-100 text-xs font-bold px-2 py-1 rounded text-blue-600">MANAGEMENT & TECH</span>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <span class="text-xs font-bold text-gray-400 block mb-1">2023.08</span>
+                                <h4 class="font-bold text-gray-900">Nova新通告APP 副总裁</h4>
+                                <p class="text-xs text-gray-500">打造艺人生态平台，连接行业机会。</p>
+                            </div>
+                            <div class="border-t border-gray-100 pt-4">
+                                <span class="text-xs font-bold text-blue-500 block mb-1">2025.09 · FUTURE</span>
+                                <h4 class="font-bold text-gray-900">AI剧集与虚拟艺人投资</h4>
+                                <p class="text-xs text-gray-500">基于1000+条品牌服务经验，探索AIGC未来。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center border-4 border-white shadow-xl z-10">
+                        <i class="fas fa-rocket text-white text-xs"></i>
+                    </div>
+                    <div class="md:w-[45%] hidden md:block"></div>
+                </div>
+
+            </div>
+            
+            <!-- End Dot -->
+             <div class="absolute left-[20px] md:left-1/2 -translate-x-1/2 bottom-[-20px] w-4 h-4 bg-gray-300 rounded-full border-2 border-white z-0"></div>
+        </div>
+    </section>
+
+    <!-- Services & Stats (Dark Mode) -->
+    <section id="services" class="py-24 bg-brand-black text-white relative overflow-hidden">
+        <!-- Background Grid -->
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Animated Counters -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 border-b border-gray-800 pb-16">
+                <div class="text-center group" data-aos="fade-up" data-aos-delay="0">
+                    <div class="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-brand-gold to-yellow-600 mb-2 group-hover:scale-110 transition-transform duration-300">
+                        <span class="counter" data-target="20000">0</span>+
+                    </div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm font-medium">自由演员/模特库</p>
+                </div>
+                <div class="text-center group border-l-0 md:border-l border-gray-800" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-brand-gold to-yellow-600 mb-2 group-hover:scale-110 transition-transform duration-300">
+                        <span class="counter" data-target="1000">0</span>+
+                    </div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm font-medium">品牌广告案例</p>
+                </div>
+                <div class="text-center group border-l-0 md:border-l border-gray-800" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-brand-gold to-yellow-600 mb-2 group-hover:scale-110 transition-transform duration-300">
+                        <span class="counter" data-target="8">0</span>年
+                    </div>
+                    <p class="text-gray-400 uppercase tracking-widest text-sm font-medium">行业深耕经验</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div data-aos="fade-right">
+                    <h3 class="text-3xl font-bold mb-8 flex items-center">
+                        <span class="w-2 h-8 bg-brand-gold mr-3 rounded-full"></span>
+                        服务品牌领域
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <!-- Tags with hover effect -->
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">汽车类</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">3C数码</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">美妆护肤</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">快消饮品</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">酒类</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">智能家居</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">地产</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">金融服务</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">文旅出行</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">母婴育儿</span>
+                        <span class="px-4 py-2 bg-gray-800 rounded-lg text-sm text-gray-300 hover:bg-brand-gold hover:text-black transition-colors cursor-default border border-gray-700">奢侈品</span>
+                    </div>
+                    
+                    <h3 class="text-3xl font-bold mt-12 mb-8 flex items-center">
+                         <span class="w-2 h-8 bg-brand-gold mr-3 rounded-full"></span>
+                        核心竞争力
+                    </h3>
+                     <ul class="space-y-6">
+                        <li class="flex items-start group">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center mr-4 group-hover:bg-brand-gold transition-colors duration-300">
+                                <i class="fas fa-star text-brand-gold group-hover:text-black"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg group-hover:text-brand-gold transition-colors">全类型资源整合</h4>
+                                <p class="text-sm text-gray-400 mt-1">不仅限于演员模特，涵盖运动员、艺术家、虚拟偶像等全方位资源。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start group">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold/10 flex items-center justify-center mr-4 group-hover:bg-brand-gold transition-colors duration-300">
+                                <i class="fas fa-handshake text-brand-gold group-hover:text-black"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-lg group-hover:text-brand-gold transition-colors">头部合作网络</h4>
+                                <p class="text-sm text-gray-400 mt-1">与头部模特公司、艺人经纪公司及顶尖广告制作公司保持深度合作。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Infinite Scrolling Logo Wall Mockup -->
+                <div class="bg-gray-900/50 rounded-2xl p-1 border border-gray-700 overflow-hidden flex flex-col justify-center relative" data-aos="fade-left">
+                    <div class="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-brand-black to-transparent z-10"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-brand-black to-transparent z-10"></div>
+                    
+                    <div class="p-8 text-center relative z-20">
+                        <i class="fas fa-layer-group text-5xl text-brand-gold mb-4 animate-bounce"></i>
+                        <h4 class="text-2xl font-bold mb-2">合作伙伴生态</h4>
+                        <p class="text-gray-500 text-sm mb-8">涵盖一线制作公司与经纪公司</p>
+                        
+                        <!-- Mockup Logos Grid -->
+                        <div class="grid grid-cols-2 md:grid-cols-2 gap-4">
+                             <!-- Mock Logo Item -->
+                            <div class="h-16 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition cursor-pointer">
+                                <span class="text-gray-500 font-bold tracking-widest">MODEL AGENCY</span>
+                            </div>
+                            <div class="h-16 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition cursor-pointer">
+                                <span class="text-gray-500 font-bold tracking-widest">FILM STUDIO</span>
+                            </div>
+                            <div class="h-16 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition cursor-pointer">
+                                <span class="text-gray-500 font-bold tracking-widest">TALENT MGT</span>
+                            </div>
+                            <div class="h-16 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition cursor-pointer">
+                                <span class="text-gray-500 font-bold tracking-widest">PRODUCTION</span>
+                            </div>
+                             <div class="h-16 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition cursor-pointer">
+                                <span class="text-gray-500 font-bold tracking-widest">MEDIA GRP</span>
+                            </div>
+                            <div class="h-16 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition cursor-pointer">
+                                <span class="text-gray-500 font-bold tracking-widest">GLOBAL BRANDS</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Modified: Added onclick event to scroll to Wechat button -->
+                        <button onclick="scrollToWechat()" class="mt-8 px-6 py-3 border border-brand-gold text-brand-gold rounded hover:bg-brand-gold hover:text-black transition w-full group">
+                            联系索取完整合作名录 <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-white py-20 border-t border-gray-100 relative">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl font-black text-brand-black mb-8" data-aos="zoom-in">Let's Create Together</h2>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-16" data-aos="fade-up">
+                <!-- Modified: Added id="wechat-btn" for targeting -->
+                <a href="javascript:void(0)" id="wechat-btn" onclick="showWechatIds(this)" class="group relative flex items-center gap-4 px-8 py-5 bg-green-600 text-white rounded-xl overflow-hidden transition-all hover:shadow-xl hover:shadow-green-500/30 w-full md:w-auto justify-center hover:-translate-y-1">
+                    <div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    <i class="fab fa-weixin text-3xl"></i>
+                    <div class="text-left transition-all duration-300">
+                        <span class="block text-xs opacity-80">添加微信 Wechat</span>
+                        <span class="block font-bold text-lg">联系张星 (奶瓶)</span>
+                    </div>
+                </a>
+                
+                <!-- Modified: Added onclick event and changed href to javascript:void(0) -->
+                <a href="javascript:void(0)" onclick="showEmail(this)" class="group relative flex items-center gap-4 px-8 py-5 bg-brand-black text-white rounded-xl overflow-hidden transition-all hover:shadow-xl hover:shadow-gray-500/30 w-full md:w-auto justify-center hover:-translate-y-1">
+                     <div class="absolute inset-0 bg-brand-gold translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    <i class="fas fa-envelope text-3xl group-hover:text-black transition-colors z-10"></i>
+                    <div class="text-left z-10 transition-all duration-300">
+                        <span class="block text-xs opacity-80 group-hover:text-black">发送邮件 Email</span>
+                        <span class="block font-bold text-lg group-hover:text-black">发送合作意向</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-12 h-1 bg-gray-200 mx-auto mb-8"></div>
+                <p class="text-xl text-gray-600 italic font-light mb-6 leading-relaxed">
+                    "生命从未停歇，进步便永不落幕。<br>我愿一直带着热爱成长，在不断完善中遇见更好的自己。"
+                </p>
+                <div class="flex items-center justify-center gap-2">
+                     <span class="font-bold text-brand-black">张星</span>
+                     <span class="text-gray-400">|</span>
+                     <span class="text-gray-500">奶瓶</span>
+                </div>
+            </div>
+            
+            <div class="mt-20 pt-8 border-t border-gray-100 text-gray-400 text-xs flex justify-between items-center">
+                <span>&copy; 2026 张星 Casting Director Portfolio.</span>
+                <span class="hover:text-brand-black cursor-pointer"><i class="fas fa-chevron-up"></i> Top</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Loading Screen Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 700);
+            }, 1000); // Fake load time for effect
+        });
+
+        // Counter Animation Logic
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const speed = 50; 
+                    
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = Math.ceil(target / speed); 
+
+                        if (count < target) {
+                            counter.innerText = count + inc > target ? target : count + inc;
+                            setTimeout(updateCount, 30);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    
+                    updateCount();
+                    observer.unobserve(counter); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.counter').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // ============================================
+        // VIRTUAL MOUSE LOGIC START
+        // ============================================
+        
+        const virtualCursor = document.getElementById('virtual-cursor');
+        const cursorGlow = document.getElementById('cursor-glow');
+        let isAutoMoving = false; // Flag to stop mouse follow during auto move
+
+        // Track mouse movement
+        document.addEventListener('mousemove', (e) => {
+            if (isAutoMoving) return; // Ignore real mouse if auto moving
+
+            const x = e.clientX;
+            const y = e.clientY;
+
+            // Move Virtual Cursor
+            virtualCursor.style.transform = `translate(${x}px, ${y}px)`;
+            
+            // Move Background Glow
+            cursorGlow.style.left = x + 'px';
+            cursorGlow.style.top = y + 'px';
+
+            // Check if hovering over clickable elements to change cursor state
+            const target = e.target;
+            const isClickable = target.closest('a') || target.closest('button') || target.onclick || target.style.cursor === 'pointer';
+            
+            if (isClickable) {
+                virtualCursor.classList.add('cursor-pointer-state');
+            } else {
+                virtualCursor.classList.remove('cursor-pointer-state');
+            }
+        });
+
+        // Function to show Wechat IDs on click (Combined with auto-move)
+        function showWechatIds(element) {
+            const textContainer = element.querySelector('.text-left');
+            textContainer.innerHTML = `
+                <span class="block text-xs opacity-80">微信号 Wechat IDs:</span>
+                <span class="block font-bold text-sm leading-tight mt-1">NP15301937237<br>naiping1127<br>Naiping-25</span>
+            `;
+        }
+
+        // Function to show Email on click
+        function showEmail(element) {
+            const textContainer = element.querySelector('.text-left');
+            textContainer.innerHTML = `
+                <span class="block text-xs opacity-80 group-hover:text-black">邮箱 Email:</span>
+                <span class="block font-bold text-lg group-hover:text-black">3788508115@qq.com</span>
+            `;
+        }
+
+        // Auto Move Virtual Cursor to Target
+        function scrollToWechat() {
+            const targetBtn = document.getElementById('wechat-btn');
+            if (!targetBtn) return;
+
+            isAutoMoving = true; // Take control of cursor
+
+            // Get target position
+            const rect = targetBtn.getBoundingClientRect();
+            const targetX = rect.left + rect.width / 2;
+            const targetY = rect.top + rect.height / 2;
+            
+            // Current Cursor Position (Approximate from transform)
+            const style = window.getComputedStyle(virtualCursor);
+            // Handle cases where transform might be 'none' initially
+            let startX = 0, startY = 0;
+            if (style.transform !== 'none') {
+                const matrix = new WebKitCSSMatrix(style.transform);
+                startX = matrix.m41;
+                startY = matrix.m42;
+            }
+
+            // Smooth Scroll Page
+            targetBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Animate Cursor Movement
+            // Note: Since page scrolls, Y coordinate relative to viewport changes. 
+            // We need a loop to track the element's position during scroll.
+            
+            const startTime = performance.now();
+            const duration = 1000; // Animation duration in ms
+
+            function animate(currentTime) {
+                if (!isAutoMoving) return; // Exit if user interrupted (optional logic, kept simple here)
+
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Ease out cubic
+                const ease = 1 - Math.pow(1 - progress, 3);
+
+                // Re-calculate target position relative to viewport as page scrolls
+                const currentRect = targetBtn.getBoundingClientRect();
+                const currentTargetX = currentRect.left + currentRect.width / 2;
+                const currentTargetY = currentRect.top + currentRect.height / 2;
+
+                const currentX = startX + (currentTargetX - startX) * ease;
+                const currentY = startY + (currentTargetY - startY) * ease;
+
+                virtualCursor.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    // Animation Done
+                    virtualCursor.classList.add('cursor-pointer-state'); // Change to hand
+                    
+                    // Show Click Ripple
+                    const ripple = document.createElement('div');
+                    ripple.className = 'click-ripple';
+                    ripple.style.left = '50%';
+                    ripple.style.top = '50%';
+                    ripple.style.width = targetBtn.offsetWidth + 'px';
+                    ripple.style.height = targetBtn.offsetWidth + 'px'; // Circle
+                    ripple.style.marginTop = -(targetBtn.offsetWidth/2) + 'px';
+                    ripple.style.marginLeft = -(targetBtn.offsetWidth/2) + 'px';
+                    targetBtn.style.position = 'relative';
+                    targetBtn.style.overflow = 'hidden';
+                    targetBtn.appendChild(ripple);
+                    
+                    // Trigger click logic visually
+                    showWechatIds(targetBtn); 
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                        // Reset control after a brief pause
+                        isAutoMoving = false;
+                    }, 800);
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // New Function: Preview Uploaded Image
+        function previewImage(event) {
+            const input = event.target;
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const profileDiv = document.getElementById('profile-image');
+                    // Set the uploaded image as background
+                    profileDiv.style.backgroundImage = `url('${e.target.result}')`;
+                    // Ensure bg-top is kept (it's already in class, but good to be explicit if overriding styles)
+                    profileDiv.style.backgroundPosition = 'top center';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Navbar blur effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.add('py-0');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
